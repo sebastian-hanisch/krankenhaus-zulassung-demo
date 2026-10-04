@@ -269,7 +269,7 @@ if card == C.CARD_NONE:
         c1, c2 = st.columns([3, 2])
         c1.plotly_chart(build_quote_sweep(qrows), width="stretch", key="hr_quote_chart")
         c2.table({"Quote": [r["quote"] for r in qrows], "unbesetzt [%]": [_share(r["any_under_share"]) for r in qrows], "unversorgt (Mittel)": [_f(r["unmatched_mean"], 1) for r in qrows]})
-        st.caption("Unter 100 % bleiben Bewerber unversorgt (Knappheit); ab 100 % kippt die Geschichte: fast immer bleibt stattdessen eine Klinik unbesetzt (Landklinikensatz).")
+        st.caption("Unter 100 % bleiben zwangsläufig Bewerber unversorgt (Knappheit) - bei der Standard-Reichweite ist dort oft schon eine Klinik nicht voll; ab 100 % bleibt fast immer mindestens eine Klinik unbesetzt (Landklinikensatz), die unversorgten Bewerber sinken nur noch langsam.")
 
     if st.button("Reichweiten-Sweep (40 Karten je Wert)", key="reach_start"):
         st.session_state["reach_on"] = (int(n), int(m), int(quote))
@@ -339,6 +339,6 @@ st.markdown("---")
 
 st.caption(
     "Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – "
-    "Operations Research und Machine Learning. Interesse an einer maßgeschneiderten Lösung für "
-    "Ihr Unternehmen? [Kontakt aufnehmen](https://sebastianhanisch.net/kontakt.html)"
+    "Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). "
+    "Mehr zur Reihe: [Matching: von Greedy bis Nierentausch](https://sebastianhanisch.net/konzepte-matching.html)."
 )

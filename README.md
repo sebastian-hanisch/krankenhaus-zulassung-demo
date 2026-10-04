@@ -23,7 +23,7 @@ Jede hier genannte Zahl ist in `tests/test_claims.py` über die 100 festen Karte
 | Frage | Ergebnis |
 |---|---|
 | Landklinikensatz sichtbar | ✅ Auf **100 %** der Karten bleibt mindestens eine Klinik unbesetzt (Mittel 2,82 von 5 Kliniken, Median 3) – bei Kapazitätsquote 120 % ist das die Regel, keine Ausnahme. |
-| Knapp vs. reichlich | ⚠️ Unter 100 % Quote bleiben **Bewerber** unversorgt (60 % → 9,0 im Mittel unversorgt); ab 100 % kippt die Geschichte: fast immer bleibt stattdessen eine **Klinik** unbesetzt, und die unversorgten Bewerber sinken weiter (180 % Quote → nur noch 3,9 im Mittel). |
+| Knapp vs. reichlich | ⚠️ Unter 100 % Quote bleiben zwangsläufig **Bewerber** unversorgt (60 % → 9,0 im Mittel unversorgt), und dennoch ist schon dort oft eine **Klinik** nicht voll (60 %: 53 % der Karten, 80 %: 95 %); ab 100 % ist fast immer mindestens eine **Klinik** unbesetzt, und die unversorgten Bewerber sinken nur noch langsam (180 % Quote → noch 3,9 im Mittel). |
 | Eindeutigkeit | ✅ Bei Entfernung mit Streuung sind bewerber- und klinikoptimale Zulassung auf **99 von 100** Karten identisch (`noise`-Vorlieben, wie im 1:1-Fall selten mehrdeutig). |
 | Bewerber-Lüge | ✅ **0 von 300** Bewerbern können durch falsche Vorlieben gewinnen (Theorem, erschöpfend geprüft) – wie im 1:1-Fall. |
 | Klinik-Lüge (Vorlieben) | ⚠️ **5 von 120** Kliniken können durch falsche Vorlieben gewinnen (Kapazität ehrlich) – dieselbe Größenordnung wie die Auftragsseite in `gale-shapley-demo`. |
@@ -91,3 +91,7 @@ venv\Scripts\python -m pytest tests -v
 
 Die Logik rechnet ausschließlich mit ganzen Zahlen; die im Text genannten Anteile und Mittelwerte sind deshalb auf jeder Plattform identisch.
 Die CI (`.github/workflows/tests.yml`) läuft auf Ubuntu mit Python 3.12, bei jedem Push und wöchentlich mit den jeweils neuesten Bibliotheksversionen.
+
+---
+
+Diese Demo ist Teil des Portfolios von [Sebastian Hanisch](https://sebastianhanisch.net) – Operations Research und Machine Learning ([Über mich](https://sebastianhanisch.net/ueber-mich.html)). Mehr zur Reihe: [Matching: von Greedy bis Nierentausch](https://sebastianhanisch.net/konzepte-matching.html).
