@@ -31,9 +31,9 @@ EV_PROPOSE, EV_ACCEPT, EV_DISPLACE, EV_REJECT = "propose", "accept", "displace",
 @dataclass(frozen=True)
 class Event:
     kind: str           # propose | accept | displace | reject
-    r: int = -1          # Bewerber (bei klinikseitigem Vorschlagen: die tatsaechliche Klinik-Identitaet steht in h)
-    h: int = -1          # Klinik
-    cause: int = -1       # displace: wer neu angenommen wurde und dies ausloeste
+    r: int = -1          # Bewerber
+    h: int = -1          # Klinik (auch beim klinikseitigen Vorschlagen die echte Klinik, nicht der Klon)
+    cause: int = -1       # displace: wer neu angenommen wurde und dies ausloeste (bewerberseitig ein Bewerber, klinikseitig eine Klinik)
     proposals: int = 0    # kumulative Bewerbungen bis einschliesslich dieses Ereignisses
 
 
@@ -155,9 +155,13 @@ def run(pr, ph, cap, proposer="R", record=True):
         fill[h] += 1
     matched = {i for i, _ in pairs}
     unmatched = tuple(i for i in range(n) if i not in matched)
-    # Ereignisse auf echte Klinik-Identitaeten zurueckuebersetzen (h-Feld enthaelt bisher den Klon-Index)
+    # Ereignisse und Schnappschuesse zurueckuebersetzen: im Kern ist der Vorschlagende ein Klon (e.r), der Empfaenger ein Bewerber (e.h).
+    # Im Ergebnis steht r wieder fuer den Bewerber und h fuer die echte Klinik; bei `displace` ist cause die Klinik, die neu angenommen wurde.
     if record:
-        events = tuple(Event(kind=e.kind, r=e.r, h=clone_owner[e.h] if e.h >= 0 else -1, cause=e.cause, proposals=e.proposals) for e in events)
+        events = tuple(Event(kind=e.kind, r=e.h, h=clone_owner[e.r], cause=clone_owner[e.cause] if e.cause >= 0 else -1, proposals=e.proposals) for e in events)
+        snaps = [Snapshot(fill=tuple(sum(1 for i in range(n) for c in sn.held[i] if clone_owner[c] == j) for j in range(m)),
+                          held=tuple(tuple(sorted(i for i in range(n) for c in sn.held[i] if clone_owner[c] == j)) for j in range(m)),
+                          matched_r=()) for sn in snaps]
     return Result(n=n, m=m, cap=tuple(cap), proposer="H", pairs=pairs, fill=tuple(fill), unmatched=unmatched,
                   proposals=stats.proposals, rejections=stats.rejections,
                   events=events if record else (), snapshots=tuple(snaps) if record else ())
