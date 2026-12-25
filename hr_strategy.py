@@ -4,7 +4,8 @@ ohne Vorbild im 1:1-Fall - Klinik-KAPAZITÄT.
 
 **Klinik-Präferenzen über Bewerber-MENGEN brauchen eine explizite Konvention** ("responsive" allein reicht nicht
 eindeutig aus - mehrere unterschiedliche, alle "responsive" Erweiterungen sind denkbar und können zu unterschiedlichen
-Manipulationsbefunden führen). Hier: die literaturkonforme **"erst auffüllen"**-Erweiterung (lexikographisch: zuerst
+Manipulationsbefunden führen). Hier: die **"erst auffüllen"**-Erweiterung, ein Spezialfall der "strong monotonicity in
+population" bei Konishi und Ünver (lexikographisch: zuerst
 die Anzahl belegter Plätze - mehr ist immer besser -, dann die sortierten Ränge der belegten Bewerber, aufgefüllt mit
 einem Rang schlechter als jeder echte). `_fill_first_score` gibt für ein gehaltenes Set den Vergleichswert zurück
 (kleiner = besser)."""

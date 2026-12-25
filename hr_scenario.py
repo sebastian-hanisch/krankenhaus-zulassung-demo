@@ -11,7 +11,7 @@ Kapazitäten kommen aus einem EIGENEN `SplitMix64`-Strom (unabhängig von den Pu
 und Kapazität unabhängig voneinander einstellen lassen): jede Klinik bekommt ein zufälliges Gewicht, die Gewichte
 werden so skaliert, dass die Gesamtkapazität ungefähr `n * quote / 100` ergibt (`quote` = neuer Regler "Kapazitätsquote
 [%]"). Bei Quote 100 % und vollständigen Listen füllt sich die Karte immer vollständig (Hall-Argument); erst ab
-Quote > 100 % wird der Landklinikensatz sichtbar (manche Kliniken bleiben trotz freier Plätze unbesetzt)."""
+Quote > 100 % wird der Landklinikensatz sichtbar (manche Kliniken werden nicht voll)."""
 
 from dataclasses import dataclass
 from math import isqrt
@@ -140,12 +140,11 @@ def rural_hospitals_example():
 
 def capacity_manipulation_example():
     """Eigens gefundene und unabhaengig gepruefte Instanz (n=2, m=2) fuer das Phaenomen, das Soenmez (1997, JET,
-    "Manipulation via Capacities in Two-Sided Matching Markets") als Erster bewiesen hat: unter KLINIKSEITIGEM
+    "Manipulation via Capacities in Two-Sided Matching Markets", zitiert nach Roth 2007) beschrieben hat: unter KLINIKSEITIGEM
     Vorschlagen kann eine Klinik durch Untertreiben ihrer Kapazitaet gewinnen (hier: Klinik 0 meldet 1 statt 2 Plaetze
     und bekommt dadurch ihren Wunschkandidaten Bewerber 0 statt Bewerber 1); unter BEWERBERSEITIGEM Vorschlagen
-    aendert die Luege nichts (Sonderfall n=2, m=2 - Soenmez' eigener Satz nennt dies "Remark 1"). Kein Zitat der
-    Original-Zahlen (die waren im verfuegbaren Material nicht im Wortlaut vorhanden) - stattdessen eine eigene, per
-    Brute-Force bestaetigte Instanz mit demselben, literaturbelegten qualitativen Befund."""
+    aendert die Luege nichts (unter "erst auffuellen" allgemein so: Konishi und Uenver, Satz 5). Soenmez' Originalarbeit
+    wurde nicht gelesen; die Instanz ist eine eigene, per Brute-Force bestaetigte."""
     pr = ((1, 0), (0, 1))
     ph = ((0, 1), (1, 0))
     residents = [(20, 30), (60, 30)]

@@ -5,7 +5,10 @@ im Text genannten Stellen."""
 
 import pytest
 
+import hr_constants as C
 import hr_evaluation as ev
+from hr_preferences import DEFAULT_NOISE, preferences
+from hr_scenario import generate
 
 
 def near(value, expected, tol):
@@ -48,8 +51,8 @@ def test_price_of_stability(dist):
 
 
 def test_quote_sweep_crosses_from_scarcity_to_rural_hospitals():
-    """Unter 100% bleiben Bewerber unversorgt (Knappheit); ab 100% kippt die Geschichte: fast immer eine Klinik
-    unbesetzt (Landklinikensatz) - und die unversorgten Bewerber sinken weiter, je mehr Kapazitaet dazu kommt."""
+    """Unter 100% bleiben Bewerber unversorgt (Knappheit); ab 100% kippt die Geschichte: in den 40 Karten immer eine Klinik
+    nicht voll (Landklinikensatz) - und die unversorgten Bewerber sinken weiter, je mehr Kapazitaet dazu kommt."""
     rows = {r["quote"]: r for r in ev.quote_sweep(20, 5, 40)}
     expect_under = {60: 0.525, 80: 0.95, 100: 1.0, 110: 1.0, 120: 1.0, 130: 1.0, 150: 1.0, 180: 1.0}
     expect_unmatched = {60: 9.025, 80: 6.925, 100: 5.525, 110: 4.9, 120: 4.775, 130: 4.475, 150: 4.1, 180: 3.875}
@@ -75,6 +78,19 @@ def test_effort_against_size():
     expect = {10: 4.5, 20: 11.1, 40: 23.7, 80: 46.4, 160: 90.2, 320: 190.3}
     for n, proposals in expect.items():
         near(rows[n]["proposals"], proposals, 0.5)
+
+
+def test_maps_of_the_effort_table_are_thin_and_the_degree_is_not_constant():
+    degrees, without = [], []
+    for row in ev.scale_table():
+        dist = [generate(row["n"], row["m"], row["reach"], 0, C.DEFAULT_QUOTE, sd) for sd in C.SCALE_SEEDS]
+        lists = [preferences(sc, "noise", DEFAULT_NOISE, sd)[0] for sc, sd in zip(dist, C.SCALE_SEEDS)]
+        degrees.append(sum(len(x) for pr in lists for x in pr) / (row["n"] * len(lists)))
+        without.append(sum(not x for pr in lists for x in pr) / (row["n"] * len(lists)))
+    near(min(degrees), 0.54, 0.005)
+    near(max(degrees), 0.88, 0.005)
+    near(min(without), 0.42, 0.005)
+    near(max(without), 0.55, 0.005)
 
 
 def test_manipulation_rates():

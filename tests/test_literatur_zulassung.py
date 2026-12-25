@@ -12,8 +12,8 @@ Quelle (eingesehen 2026-10-17, Werte aus der Quelle, nicht aus dem Code der Demo
 Von Hand gerechnet (Zwischenschritte stehen im Docstring der jeweiligen Prüfung): dieselbe Instanz, klinikseitiges Vorschlagen.
 
 Nicht eingesehen (kein Test): Gale & Shapley, "College Admissions and the Stability of Marriage", American Mathematical Monthly 69 (1962)
-(Beispiel für Kapazitäten nicht eingesehen); Roth, "The Evolution of the Labor Market for Medical Interns and Residents" (1984); Sönmez
-(1997, JET) mit seinen Zahlen; Manlove, Folien/Buch zu Hospitals/Residents (PDF-Text nicht lesbar abrufbar).
+(Beispiel für Kapazitäten); Roth, "The Evolution of the Labor Market for Medical Interns and Residents" (1984); Sönmez
+(1997, JET) mit seinen Zahlen; Manlove zu Hospitals/Residents.
 """
 
 import hr_admission as A

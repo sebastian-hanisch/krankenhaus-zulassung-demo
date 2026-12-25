@@ -118,7 +118,7 @@ def build_progress(res, k, height=240):
 def build_quote_sweep(rows, height=320):
     fig = make_subplots(specs=[[{"secondary_y": True}]])
     qs = [r["quote"] for r in rows]
-    fig.add_trace(go.Scatter(x=qs, y=[100 * r["any_under_share"] for r in rows], mode="lines+markers", name="mind. eine Klinik unbesetzt [%]", line=dict(color=C.COLORS["under"])), secondary_y=False)
+    fig.add_trace(go.Scatter(x=qs, y=[100 * r["any_under_share"] for r in rows], mode="lines+markers", name="mind. eine Klinik nicht voll [%]", line=dict(color=C.COLORS["under"])), secondary_y=False)
     fig.add_trace(go.Scatter(x=qs, y=[r["unmatched_mean"] for r in rows], mode="lines+markers", name="unversorgte Bewerber (Mittel)", line=dict(color=C.COLORS["resident"])), secondary_y=True)
     fig.update_xaxes(title="Kapazitätsquote [%]")
     fig.update_yaxes(title="Karten [%]", secondary_y=False, rangemode="tozero", range=[0, 105])
@@ -131,7 +131,7 @@ def build_quote_sweep(rows, height=320):
 def build_reach_sweep(rows, height=300):
     fig = make_subplots(specs=[[{"secondary_y": True}]])
     reaches = [r["reach"] for r in rows]
-    fig.add_trace(go.Scatter(x=reaches, y=[100 * r["any_under_share"] for r in rows], mode="lines+markers", name="mind. eine Klinik unbesetzt [%]", line=dict(color=C.COLORS["under"])), secondary_y=False)
+    fig.add_trace(go.Scatter(x=reaches, y=[100 * r["any_under_share"] for r in rows], mode="lines+markers", name="mind. eine Klinik nicht voll [%]", line=dict(color=C.COLORS["under"])), secondary_y=False)
     fig.add_trace(go.Scatter(x=reaches, y=[r["degree"] for r in rows], mode="lines+markers", name="mittlerer Grad", line=dict(color="#555", dash="dot")), secondary_y=True)
     fig.update_xaxes(title="Reichweite [min]")
     fig.update_yaxes(title="Karten [%]", secondary_y=False, rangemode="tozero", range=[0, 105])

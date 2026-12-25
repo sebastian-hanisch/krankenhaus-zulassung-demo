@@ -172,7 +172,7 @@ def reach_sweep(n, m, ballung=0, quote=C.DEFAULT_QUOTE, pref=C.DEFAULT_PREF, noi
 
 @lru_cache(maxsize=8)
 def scale_table(ns=C.SCALE_NS, seeds=C.SCALE_SEEDS):
-    """Aufwand (Vorschlaege) gegen Groesse, m = n / 4, Reichweite so, dass der mittlere Grad etwa gleich bleibt."""
+    """Aufwand (Vorschlaege) gegen Groesse, m = n / 4, Reichweite faellt mit n (duenne Karten; der mittlere Grad liegt in den Messungen zwischen 0,54 und 0,88)."""
     import math
     out = []
     for n in ns:

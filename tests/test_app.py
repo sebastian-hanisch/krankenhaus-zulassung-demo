@@ -141,6 +141,12 @@ def test_solved_end_state_shows_the_certificate():
     assert proof is not None
 
 
+def test_end_state_caption_names_the_clinics_without_raw_booleans():
+    at = _run(lambda a: _apply(a, "🗺️ Mittlere Karte"))
+    texts = [c.value for c in at.caption if c.value.startswith("Nicht voll: Klinik(en)")]
+    assert texts and not any(word in texts[0] for word in ("True", "False"))
+
+
 def test_experiments_run_on_demand():
     at = _run(lambda a: _apply(a, "🗺️ Mittlere Karte"))
     for key in ("manip_start", "quote_start", "reach_start", "scale_start"):

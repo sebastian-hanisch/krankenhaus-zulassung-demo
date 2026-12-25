@@ -85,20 +85,21 @@ st.markdown(
     """
 **Gale-Shapley** paart 1:1. Hier kann jede Klinik **mehrere** Bewerber aufnehmen (Kapazität `q`) - Deferred Acceptance
 funktioniert fast unverändert und findet **immer** eine stabile Zulassung. Die neuen Fragen sind andere: **welche**
-Klinik bleibt trotz freier Plätze leer (**Landklinikensatz**, jetzt in seiner reicheren Fassung), und kann eine Klinik
-durch **Untertreiben ihrer Kapazität** gewinnen? Die Antwort hängt überraschend davon ab, **wer vorschlägt**.
+Klinik wird nicht voll, obwohl sie Plätze hat (**Landklinikensatz**, jetzt in seiner reicheren Fassung), und kann eine
+Klinik durch **Untertreiben ihrer Kapazität** gewinnen? Wenn Kliniken „erst auffüllen“ (mehr Plätze sind immer besser),
+hängt die Antwort davon ab, **wer vorschlägt**.
 """
 )
 st.caption(
     "Zweites von vier neuen Stücken der Matching-Linie (nach Stabile Mitbewohner), inspiriert von Alvin Roths Marktdesign-Arbeiten "
-    "(Sönmez 1997 bewies die Kapazitäts-Manipulation, die diese Demo zeigt). Danach folgen Top Trading Cycles und Nierentausch, beide inzwischen gebaut."
+    "(Sönmez 1997 bewies, dass kein stabiles Verfahren allgemein gegen untertriebene Kapazität gefeit ist). Danach folgen Top Trading Cycles und Nierentausch, beide inzwischen gebaut."
 )
 
 with st.expander("So funktioniert Deferred Acceptance mit Kapazitäten", expanded=True):
     st.markdown(
         """
 1. **Bewerbung beim eigenen Favoriten:** jeder Bewerber bewirbt sich der Reihe nach bei seinem nächsten Favoriten.
-2. **Freier Platz? Sofort annehmen.** Hat die Klinik noch Kapazität übrig, wird IMMER angenommen, ohne Vergleich - genau das macht Kapazitäts-Manipulation später möglich.
+2. **Freier Platz? Sofort annehmen.** Hat die Klinik noch Kapazität übrig, wird IMMER angenommen, ohne Vergleich. Deshalb wirkt sich die gemeldete Platzzahl darauf aus, wer verglichen wird.
 3. **Voll? Mit dem schlechtesten Gehaltenen vergleichen.** Besser → verdrängen (der Verdrängte wird wieder frei), sonst ablehnen.
 4. **Ende:** niemand kann mehr etwas verbessern - bewerberoptimal und immer stabil. Anders als bei Stabile Mitbewohner **gibt es hier immer eine Lösung**.
         """
@@ -196,11 +197,11 @@ def _render(k):
         c2.markdown("**Verlauf**")
         c2.plotly_chart(build_progress(res, k), width="stretch", key=f"hr_progress_{k}")
         if k == n_events:
-            st.markdown("**Beweis:** stabil, und wer bleibt unbesetzt?")
+            st.markdown("**Beweis:** stabil – und welche Klinik wird nicht voll?")
             st.table(_cert_table())
             under = [j for j in range(sc.m) if snap.fill[j] < sc.cap[j]]
             if under:
-                st.caption(f"Nicht voll: Klinik(en) {', '.join(str(j) for j in under)} - laut Landklinikensatz in JEDER stabilen Zulassung mit denselben Bewerbern (bewerber- und klinikoptimales Extrem stimmen hier überein: {d['same_ro_ho']}).")
+                st.caption(f"Nicht voll: Klinik(en) {', '.join(str(j) for j in under)} - laut Landklinikensatz in JEDER stabilen Zulassung mit denselben Bewerbern.")
 
 
 if auto_play:
@@ -219,7 +220,7 @@ st.markdown("---")
 
 # --- Landklinikensatz und Kapazität -----------------------------------------------------------------------------
 
-st.markdown("## 🎯 Wer bleibt unbesetzt, und lohnt sich Untertreiben?")
+st.markdown("## 🎯 Wer bleibt unversorgt, welche Klinik wird nicht voll, und lohnt sich Untertreiben?")
 if code == ev.NONE:
     st.info("ℹ️ Kein einziges Paar ist möglich – die Reichweite ist zu klein.")
 else:
@@ -227,7 +228,7 @@ else:
 m1, m2, m3, m4 = st.columns(4)
 m1.metric("Belegung", f"{sum(d['fill'])} / {d['total_cap']}", delta=f"{d['under_count']} Klinik(en) nicht voll", delta_color="off")
 m2.metric("Bewerber unversorgt", f"{d['unmatched']}", delta=f"von {sc.n}", delta_color="off")
-m3.metric("Bewerber- = klinikoptimal?", "Ja" if d["same_ro_ho"] else "Nein", help="Stimmen beide Extreme überein, gilt die Zulassung als eindeutig (bzw. der Landklinikensatz für JEDE dazwischenliegende stabile Zulassung, nicht nur die Extreme).")
+m3.metric("Bewerber- = klinikoptimal?", "Ja" if d["same_ro_ho"] else "Nein", help="Stimmen beide Extreme überein, gibt es nur eine stabile Zulassung.")
 prem = ev.price_of_stability(sc, res.pairs)
 m4.metric("Preis der Stabilität", f"{_f(prem)} %" if prem is not None else "–", help="Mehrkosten gegenüber der billigsten Zuordnung mit derselben Bewerberzahl (Nebenaspekt, wie in gale-shapley-demo).")
 
@@ -235,9 +236,9 @@ st.markdown(f"**Nicht nur diese eine Karte:** {len(C.DIST_SEEDS)} feste Karten m
 if card == C.CARD_NONE:
     dist = _distribution(int(n), int(m), int(reach), int(ballung), int(quote), pref, int(noise))
     p1, p2, p3, p4 = st.columns(4)
-    p1.metric("Karten mit unbesetzter Klinik", _share(dist["any_under_share"]))
+    p1.metric("Karten mit nicht voller Klinik", _share(dist["any_under_share"]))
     p2.metric("Bewerber unversorgt (Mittel | Median)", _ms(dist["unmatched"]))
-    p3.metric("Eindeutig (Ø ≠ klinikoptimal selten)", _share(dist["same_ro_ho_share"]))
+    p3.metric("Karten mit eindeutiger Zulassung", _share(dist["same_ro_ho_share"]))
     p4.metric("Preis der Stabilität (Mittel | Median)", _ms(dist["premium"]) + " %" if dist["premium"]["mean"] is not None else "–")
 else:
     st.info("Feste Karte: es gibt nur diese eine Ziehung. Für die Verteilung über viele Karten eine zufällige Karte wählen.")
@@ -255,7 +256,8 @@ if st.session_state.get("manip_on"):
     st.table({"Wer": ["Bewerber (Vorlieben)", "Klinik (Vorlieben, Kapazität ehrlich)", "Klinik (Kapazität, klinikseitiges Vorschlagen)", "Klinik (Kapazität, bewerberseitiges Vorschlagen)"],
              "Gewinnt durch Lüge": [f"{r['gain']} von {r['total']}" for r in (mr, mh, mch, mcr)]})
     st.caption("Bewerber gewinnen nie (Theorem, hier erschöpfend bestätigt). Klinik-Vorlieben zu verfälschen hilft manchmal (wie schon bei den Aufträgen in `gale-shapley-demo`). "
-               "Kapazität zu untertreiben hilft NUR unter klinikseitigem Vorschlagen (Sönmez 1997) - bewerberseitig (der Standard hier) so gut wie nie.")
+               "Kapazität zu untertreiben hilft hier nur unter klinikseitigem Vorschlagen: Unter „erst auffüllen“ ist die ehrliche Platzzahl beim bewerberseitigen Vorschlagen "
+               "(der Standard hier) nie schlechter (Konishi und Ünver, Satz 5). Bei anderen Klinikvorlieben über Gruppen kann Untertreiben auch dort helfen (Sönmez 1997).")
 
 st.markdown("---")
 
@@ -268,8 +270,8 @@ if card == C.CARD_NONE:
             qrows = _quote_sweep(int(n), int(m), int(reach))
         c1, c2 = st.columns([3, 2])
         c1.plotly_chart(build_quote_sweep(qrows), width="stretch", key="hr_quote_chart")
-        c2.table({"Quote": [r["quote"] for r in qrows], "unbesetzt [%]": [_share(r["any_under_share"]) for r in qrows], "unversorgt (Mittel)": [_f(r["unmatched_mean"], 1) for r in qrows]})
-        st.caption("Unter 100 % bleiben zwangsläufig Bewerber unversorgt (Knappheit) - bei der Standard-Reichweite ist dort oft schon eine Klinik nicht voll; ab 100 % bleibt fast immer mindestens eine Klinik unbesetzt (Landklinikensatz), die unversorgten Bewerber sinken nur noch langsam.")
+        c2.table({"Quote": [r["quote"] for r in qrows], "Klinik nicht voll [%]": [_share(r["any_under_share"]) for r in qrows], "unversorgt (Mittel)": [_f(r["unmatched_mean"], 1) for r in qrows]})
+        st.caption("Unter 100 % bleiben zwangsläufig Bewerber unversorgt (Knappheit) - bei der Standard-Reichweite ist dort oft schon eine Klinik nicht voll. Bei mehr Plätzen als Bewerbern kann nicht jede Klinik voll werden; welche nicht voll wird, ist nach dem Landklinikensatz in jeder stabilen Zulassung dieselbe.")
 
     if st.button("Reichweiten-Sweep (40 Karten je Wert)", key="reach_start"):
         st.session_state["reach_on"] = (int(n), int(m), int(quote))
@@ -278,7 +280,7 @@ if card == C.CARD_NONE:
             rrows = _reach_sweep(int(n), int(m), int(quote))
         c1, c2 = st.columns([3, 2])
         c1.plotly_chart(build_reach_sweep(rrows), width="stretch", key="hr_reach_chart")
-        c2.table({"Reichweite": [r["reach"] for r in rrows], "Grad": [_f(r["degree"], 2) for r in rrows], "unbesetzt [%]": [_share(r["any_under_share"]) for r in rrows]})
+        c2.table({"Reichweite": [r["reach"] for r in rrows], "Grad": [_f(r["degree"], 2) for r in rrows], "Klinik nicht voll [%]": [_share(r["any_under_share"]) for r in rrows]})
 
 if st.button("Aufwand gegen die Größe (n = 10 bis 320)", key="scale_start"):
     st.session_state["scale_on"] = True
@@ -298,7 +300,7 @@ st.markdown(
     """
 | Annahme | Was passiert, wenn sie verletzt ist | Wer setzt an |
 |---|---|---|
-| **"Erst auffüllen" ist die einzig sinnvolle Klinik-Präferenz über Mengen** | Andere responsive Erweiterungen sind denkbar und können zu anderen Manipulationsbefunden führen. | (außerhalb der Linie) |
+| **"Erst auffüllen" ist die einzig sinnvolle Klinik-Präferenz über Mengen** | Bei anderen Vorlieben über Gruppen kann eine Klinik auch beim bewerberseitigen Vorschlagen durch Untertreiben gewinnen (Sönmez 1997). | (außerhalb der Linie) |
 | **Paare, keine größeren Kreise/Ketten** | Manche Tauschbörsen (Wohnungen, Nieren) brauchen Zyklen statt Zulassungen. | **Top Trading Cycles → Nierentausch** (gebaut) |
 | **Kapazität hat nur eine Obergrenze** | Quoten mit Unter- UND Obergrenze (z. B. Mindestgröße einer Abteilung) brauchen ein anderes Modell. | (außerhalb der Linie) |
 """
@@ -323,11 +325,17 @@ unter Kapazität hat sogar überall dieselben Bewerber. Da die Menge der stabile
 der Vergleich der beiden Extreme (bewerber- und klinikoptimal) - stimmen sie überein, gilt die Aussage für jede
 dazwischenliegende stabile Zulassung.
 
-**Kapazitäts-Manipulation (Sönmez 1997).** Klinik-Präferenzen über Bewerber-Mengen: die **"erst auffüllen"**-Erweiterung
-(mehr Plätze ist immer besser, unter gleicher Anzahl gewinnt der individuell bessere Bewerber). Unter bewerberseitigem
-Vorschlagen kann keine Klinik durch Untertreiben ihrer Kapazität gewinnen (für n=2, m=2 bewiesen - Sönmez' "Remark 1");
-unter klinikseitigem Vorschlagen kann sie es (Sönmez' Proposition 1, hier an einer eigenen, unabhängig geprüften
-Instanz gezeigt).
+**Kapazitäts-Manipulation.** Kein stabiles Zuteilungsverfahren macht es für jede Klinik zur dominanten Strategie,
+ihre wahre Kapazität zu melden (Sönmez 1997, zitiert nach Roth 2007, Satz 12). Die Demo nimmt als Klinik-Präferenz über
+Bewerber-Mengen **"erst auffüllen"** an (mehr Plätze ist immer besser, unter gleicher Anzahl gewinnt der individuell
+bessere Bewerber). Unter dieser Annahme und bewerberseitigem Vorschlagen ist die ehrliche Kapazität bei jeder Zahl von
+Bewerbern und Kliniken eine schwach dominante Strategie (Konishi und Ünver, Satz 5); unter klinikseitigem Vorschlagen
+kann Untertreiben helfen (hier an einer eigenen, durch Brute Force geprüften Instanz gezeigt).
+
+**Literatur.** Gelesen (die einschlägigen Stellen): Roth, *Deferred Acceptance Algorithms* (Fassung Juli 2007); Roth,
+*The college admissions problem is not equivalent to the marriage problem*, JET 36 (1985); Konishi und Ünver, *Games of
+Capacity Manipulation in Hospital-Intern Markets* (Boston College Working Paper 515). Nach diesen Arbeiten zitiert:
+Gale und Shapley (1962), Sönmez (1997).
 
 Implementiert in `hr_scenario.py` (Karte, Kapazitätsvergabe), `hr_preferences.py`, `hr_admission.py` (Kern mit
 Ereignisprotokoll und Zertifikat), `hr_oracle.py` (Brute Force), `hr_strategy.py` (Manipulationsproben), `hr_hungarian.py`
