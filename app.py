@@ -90,6 +90,17 @@ Klinik durch **Untertreiben ihrer Kapazität** gewinnen? Wenn Kliniken „erst a
 hängt die Antwort davon ab, **wer vorschlägt**.
 """
 )
+
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/klinikplaetze-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Bewerber und Kliniken haben Wunschlisten, und jede Klinik hat mehrere Plätze. Gesucht ist eine Zuteilung ohne **blockierendes Paar**, also ohne einen Bewerber und eine Klinik, die sich lieber selbst zusammentäten. Beim Verfahren der **aufgeschobenen Annahme** hält jede Klinik so viele Bewerbungen vorläufig fest, wie sie Plätze hat, und gibt die schlechteste wieder frei, wenn eine bessere kommt. Haben die Wunschlisten keine Gleichstände und macht der Tausch gegen eine Person weiter oben auf der Liste die Gruppe einer Klinik stets besser, bekommt eine nicht volle Klinik in jeder stabilen Zuteilung dieselben Menschen. Weniger Plätze zu melden kann sich für eine Klinik lohnen, je nachdem, wer anfragt und wie sie Gruppen vergleicht. Die Karten sind erfunden und stark vereinfacht.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/klinikplaetze-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
 st.caption(
     "Zweites von vier neuen Stücken der Matching-Linie (nach Stabile Mitbewohner), inspiriert von Alvin Roths Marktdesign-Arbeiten "
     "(Sönmez 1997 bewies, dass kein stabiles Verfahren allgemein gegen untertriebene Kapazität gefeit ist). Danach folgen Top Trading Cycles und Nierentausch, beide inzwischen gebaut."
@@ -310,6 +321,22 @@ st.caption("Damit ist die vierteilige Erweiterung der Matching-Linie um den Gale
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/klinikplaetze-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben sind Bewerber $R$, Kliniken $H$ mit je $q_h$ Plätzen und für jeden eine strikte Rangfolge seiner möglichen Partner. Gesucht ist eine Zulassung $\mu$ ohne blockierendes Paar.
+
+| Symbol | Bedeutung |
+|---|---|
+| $R$, $H$ | Menge der Bewerber bzw. der Kliniken |
+| $q_h$ | Zahl der Plätze (Kapazität) der Klinik $h$ |
+| $\mu$ | Zulassung: jeder Bewerber höchstens eine Klinik, jede Klinik $h$ höchstens $q_h$ Bewerber |
+| $(r,h)$ | Paar aus Bewerber $r$ und Klinik $h$, etwa ein blockierendes |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/klinikplaetze-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Modell.** Bewerber $R$, Kliniken $H$ mit Kapazität $q_h$. Gesucht: eine Zulassung $\mu$ (jeder Bewerber höchstens
